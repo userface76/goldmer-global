@@ -110,3 +110,5 @@
   #header .header-shell{padding-left:clamp(24px,calc((100vw - 1480px)/2),160px)}
 }
 html[lang=ko] .hero h1{word-break:keep-all;overflow-wrap:break-word}
+
+#services .quick .tile .icon{display:flex;align-items:center;justify-content:center;color:#e4bf69}#services .quick .tile .icon svg{display:block;width:40px;height:40px;max-width:100%;flex:none}@media(max-width:700px){#services .quick .tile .icon svg{width:30px;height:30px}}
