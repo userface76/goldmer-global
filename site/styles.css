@@ -34,3 +34,5 @@
 #header .nav summary.active:after,#header .nav details[open] summary:after{display:none}
 }
 @media(max-width:480px){.header-shell{padding:0 12px;gap:8px;min-height:62px}.header-brand{gap:6px}.header-brand .brand-mark{width:29px;height:29px}.header-brand span{font-size:15px}.header-actions{gap:6px}.language-select{padding-left:7px;gap:3px}.language-select svg{width:16px}.language-select select{font-size:12px}.mobile-toggle{padding:5px 9px}#header .nav.open{grid-template-columns:1fr}}
+
+#header .brand-mark{display:block;width:40px;height:40px;max-width:40px;max-height:40px;flex:0 0 auto} @media(max-width:480px){#header .brand-mark{width:29px;height:29px}}
