@@ -1,4 +1,4 @@
-import {companyPage} from './company.js?v=20261205-values2';
+import {companyPage} from './company.js?v=20261205-coreart3';
 import {chairmanPage} from './chairman.js?v=20261205-image2';
 import {divisionPage} from './divisions.js';
 import {menus} from './navigation.js';
