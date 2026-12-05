@@ -86,3 +86,9 @@
   html[lang=en] #header .nav summary{font-size:11px;white-space:normal;letter-spacing:0}
 }
 @media(max-width:1250px){#header .nav summary{font-size:15px;font-weight:700}#header .drop a{font-size:14px}}
+
+/* Slightly larger global menu labels */
+@media(min-width:1450px){#header .nav summary{font-size:17px;letter-spacing:-.055em}#header .nav{gap:clamp(7px,.7vw,13px)}#header .header-shell{padding-left:max(24px,calc((100vw - 1240px)/2));gap:16px}html[lang=en] #header .nav summary{font-size:13px;letter-spacing:0}html[lang=en] #header .header-shell{padding-left:24px}}
+@media(min-width:1251px) and (max-width:1449px){#header .nav summary{font-size:16px}html[lang=en] #header .nav summary{font-size:12px}}
+#header .drop a{font-size:15px}
+@media(max-width:1250px){#header .nav summary{font-size:17px}}
