@@ -107,7 +107,6 @@
   #services .quick .tile p:empty{display:none}
   #services h2{font-size:clamp(30px,3vw,46px)}
   #main:has(> #services) > .hero .hero-art{object-fit:cover;object-position:center center}
-  #header .header-shell{padding-left:clamp(24px,calc((100vw - 1480px)/2),160px)}
 }
 html[lang=ko] .hero h1{word-break:keep-all;overflow-wrap:break-word}
 
