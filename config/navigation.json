@@ -1,0 +1,408 @@
+[
+  {
+    "id": "about",
+    "ko": "GOLDMER 소개",
+    "en": "ABOUT GOLDMER",
+    "items": [
+      {
+        "id": "about-1",
+        "label": "골드메르 소개",
+        "status": "planned"
+      },
+      {
+        "id": "about-2",
+        "label": "회장 인사말",
+        "status": "planned"
+      },
+      {
+        "id": "about-3",
+        "label": "기업 비전 및 경영철학",
+        "status": "planned"
+      },
+      {
+        "id": "about-4",
+        "label": "기업 연혁",
+        "status": "planned"
+      },
+      {
+        "id": "about-5",
+        "label": "국내외 조직도",
+        "status": "planned"
+      },
+      {
+        "id": "about-6",
+        "label": "계열사 소개",
+        "status": "planned"
+      },
+      {
+        "id": "about-7",
+        "label": "글로벌 네트워크",
+        "status": "planned"
+      },
+      {
+        "id": "about-8",
+        "label": "오시는 길",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "ko": "글로벌 쇼핑몰",
+    "en": "GLOBAL SHOPPING",
+    "items": [
+      {
+        "id": "shopping-1",
+        "label": "글로벌 통합 쇼핑몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-2",
+        "label": "109개국 국가별 쇼핑몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-3",
+        "label": "중국 랑팡 쇼핑몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-4",
+        "label": "한국 브랜드관",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-5",
+        "label": "글로벌 명품관",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-6",
+        "label": "B2B 도매몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-7",
+        "label": "B2C 종합몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-8",
+        "label": "O2O 쇼핑몰",
+        "status": "planned"
+      },
+      {
+        "id": "shopping-9",
+        "label": "쇼핑몰 입점 및 분양",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "live",
+    "ko": "글로벌 홈쇼핑",
+    "en": "GLOBAL HOME SHOPPING",
+    "items": [
+      {
+        "id": "live-1",
+        "label": "라이브 홈쇼핑",
+        "status": "planned"
+      },
+      {
+        "id": "live-2",
+        "label": "방송 편성표",
+        "status": "planned"
+      },
+      {
+        "id": "live-3",
+        "label": "지난 방송 다시보기",
+        "status": "planned"
+      },
+      {
+        "id": "live-4",
+        "label": "K-BEAUTY",
+        "status": "planned"
+      },
+      {
+        "id": "live-5",
+        "label": "K-FOOD",
+        "status": "planned"
+      },
+      {
+        "id": "live-6",
+        "label": "K-FASHION",
+        "status": "planned"
+      },
+      {
+        "id": "live-7",
+        "label": "쇼호스트 및 방송 제작",
+        "status": "planned"
+      },
+      {
+        "id": "live-8",
+        "label": "홈쇼핑 상품 입점",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "trade",
+    "ko": "유통·무역",
+    "en": "TRADE & DISTRIBUTION",
+    "items": [
+      {
+        "id": "trade-1",
+        "label": "글로벌 유통사업",
+        "status": "planned"
+      },
+      {
+        "id": "trade-2",
+        "label": "중국 랑팡 프로젝트",
+        "status": "planned"
+      },
+      {
+        "id": "trade-3",
+        "label": "보세구 사업",
+        "status": "planned"
+      },
+      {
+        "id": "trade-4",
+        "label": "수출입 무역",
+        "status": "planned"
+      },
+      {
+        "id": "trade-5",
+        "label": "통관 서비스",
+        "status": "planned"
+      },
+      {
+        "id": "trade-6",
+        "label": "국제물류 서비스",
+        "status": "planned"
+      },
+      {
+        "id": "trade-7",
+        "label": "제품 인증 지원",
+        "status": "planned"
+      },
+      {
+        "id": "trade-8",
+        "label": "해외 유통망",
+        "status": "planned"
+      },
+      {
+        "id": "trade-9",
+        "label": "무역 상담",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "culture",
+    "ko": "문화·콘텐츠",
+    "en": "CULTURE & CONTENTS",
+    "items": [
+      {
+        "id": "culture-1",
+        "label": "문화·엔터테인먼트",
+        "status": "planned"
+      },
+      {
+        "id": "culture-2",
+        "label": "공연 및 행사",
+        "status": "planned"
+      },
+      {
+        "id": "culture-3",
+        "label": "방송 콘텐츠",
+        "status": "planned"
+      },
+      {
+        "id": "culture-4",
+        "label": "광고 및 홍보",
+        "status": "planned"
+      },
+      {
+        "id": "culture-5",
+        "label": "인플루언서 사업",
+        "status": "planned"
+      },
+      {
+        "id": "culture-6",
+        "label": "K-CULTURE",
+        "status": "planned"
+      },
+      {
+        "id": "culture-7",
+        "label": "디지털 콘텐츠",
+        "status": "planned"
+      },
+      {
+        "id": "culture-8",
+        "label": "글로벌 문화교류",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "ko": "IT·AI 플랫폼",
+    "en": "TECHNOLOGY & AI",
+    "items": [
+      {
+        "id": "technology-1",
+        "label": "글로벌 통합 플랫폼",
+        "status": "planned"
+      },
+      {
+        "id": "technology-2",
+        "label": "AI 상품관리",
+        "status": "planned"
+      },
+      {
+        "id": "technology-3",
+        "label": "AI 다국어 번역",
+        "status": "planned"
+      },
+      {
+        "id": "technology-4",
+        "label": "전자상거래 시스템",
+        "status": "planned"
+      },
+      {
+        "id": "technology-5",
+        "label": "글로벌 결제 시스템",
+        "status": "planned"
+      },
+      {
+        "id": "technology-6",
+        "label": "데이터베이스",
+        "status": "planned"
+      },
+      {
+        "id": "technology-7",
+        "label": "클라우드 인프라",
+        "status": "planned"
+      },
+      {
+        "id": "technology-8",
+        "label": "정보보안",
+        "status": "planned"
+      },
+      {
+        "id": "technology-9",
+        "label": "API 연동",
+        "status": "planned"
+      },
+      {
+        "id": "technology-10",
+        "label": "기술 연구개발",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "partners",
+    "ko": "비즈니스·파트너",
+    "en": "BUSINESS & PARTNERS",
+    "items": [
+      {
+        "id": "partners-1",
+        "label": "사업 제휴 안내",
+        "status": "planned"
+      },
+      {
+        "id": "partners-2",
+        "label": "글로벌 파트너",
+        "status": "planned"
+      },
+      {
+        "id": "partners-3",
+        "label": "국가별 협력사",
+        "status": "planned"
+      },
+      {
+        "id": "partners-4",
+        "label": "쇼핑몰 입점·분양",
+        "status": "planned"
+      },
+      {
+        "id": "partners-5",
+        "label": "기업회원 등록",
+        "status": "planned"
+      },
+      {
+        "id": "partners-6",
+        "label": "공급사 등록",
+        "status": "planned"
+      },
+      {
+        "id": "partners-7",
+        "label": "투자 및 사업협력",
+        "status": "planned"
+      },
+      {
+        "id": "partners-8",
+        "label": "제휴 문의",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "support",
+    "ko": "뉴스·고객지원",
+    "en": "NEWS & SUPPORT",
+    "items": [
+      {
+        "id": "support-1",
+        "label": "공지사항",
+        "status": "planned"
+      },
+      {
+        "id": "support-2",
+        "label": "기업 뉴스",
+        "status": "planned"
+      },
+      {
+        "id": "support-3",
+        "label": "보도자료",
+        "status": "planned"
+      },
+      {
+        "id": "support-4",
+        "label": "사업 진행소식",
+        "status": "planned"
+      },
+      {
+        "id": "support-5",
+        "label": "행사 및 갤러리",
+        "status": "planned"
+      },
+      {
+        "id": "support-6",
+        "label": "자료실",
+        "status": "planned"
+      },
+      {
+        "id": "support-7",
+        "label": "자주 묻는 질문",
+        "status": "planned"
+      },
+      {
+        "id": "support-8",
+        "label": "고객 문의",
+        "status": "planned"
+      },
+      {
+        "id": "support-9",
+        "label": "이용약관",
+        "status": "planned"
+      },
+      {
+        "id": "support-10",
+        "label": "개인정보처리방침",
+        "status": "planned"
+      }
+    ]
+  }
+]
