@@ -36,3 +36,32 @@
 @media(max-width:480px){.header-shell{padding:0 12px;gap:8px;min-height:62px}.header-brand{gap:6px}.header-brand .brand-mark{width:29px;height:29px}.header-brand span{font-size:15px}.header-actions{gap:6px}.language-select{padding-left:7px;gap:3px}.language-select svg{width:16px}.language-select select{font-size:12px}.mobile-toggle{padding:5px 9px}#header .nav.open{grid-template-columns:1fr}}
 
 #header .brand-mark{display:block;width:40px;height:40px;max-width:40px;max-height:40px;flex:0 0 auto} @media(max-width:480px){#header .brand-mark{width:29px;height:29px}}
+
+
+/* Chairman editorial design */
+.editorial-chair{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 5%,#254269 0,transparent 45%),linear-gradient(145deg,#13243b,#081321 70%);padding:34px 0 52px}
+.chair-frame{position:relative;max-width:1540px;margin:auto;padding:0 36px;isolation:isolate}
+.chair-orbit{position:absolute;z-index:-1;pointer-events:none;right:-9%;top:-180px;width:650px;height:480px;border:1px solid #c4a36b40;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 0 36px #b89b5c08,0 0 0 95px #b89b5c08}
+.chair-layout{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,2.35fr);gap:30px;align-items:start}
+.chair-portrait{margin:0;position:relative;min-width:0;border:1px solid #b89a6266;border-radius:12px;overflow:hidden;background:#13253d;box-shadow:0 14px 36px #0005}
+.chair-portrait img{display:block;width:100%;height:auto;aspect-ratio:800/1367;object-fit:contain}.chair-portrait img[hidden]{display:none}
+.chair-portrait figcaption{padding:18px 16px;color:#f1d48f;font-weight:650;font-size:17px;background:linear-gradient(120deg,#152a45,#101b2d);border-top:1px solid #b89a6266;overflow-wrap:anywhere}
+.chair-content{min-width:0}.chair-heading{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:3px solid #d5af60;padding-top:14px}
+.chair-heading h1{font-size:clamp(27px,3vw,44px);line-height:1.2;margin:0;color:#f5f7fb;word-break:keep-all}
+.chair-heading span{font-size:13px;letter-spacing:.14em;color:#e4c37a}.chair-review{color:#b8c4d3;font-size:12px;margin:8px 0 16px}
+.chair-quote{font-size:clamp(21px,2.15vw,32px);line-height:1.45;color:#f1d48f;border:1px solid #c7a35d;border-radius:9px;background:linear-gradient(110deg,#c3a3671b,#11243b 60%);padding:16px 20px;margin:0 0 20px;box-shadow:inset 0 1px 0 #f2d79b55,0 5px 20px #0003;word-break:keep-all}
+.chair-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chair-panel{min-width:0;padding:22px;background:linear-gradient(145deg,#263a56c9,#14253c);border:1px solid #536d8b88;border-radius:12px;box-shadow:0 10px 22px #0002;color:#edf1f7}
+.chair-panel p{margin:0 0 15px;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}.chair-panel p:last-child{margin-bottom:0}
+.chair-panel .opening{font-size:18px;font-weight:750;color:#fff;border-left:3px solid #dfbd70;padding-left:12px}.chair-panel .gold-slogan{font-weight:750;color:#f1d48f}.chair-panel .chair-sign{padding-top:14px;margin-top:20px;border-top:1px solid #b89a6266;font-size:16px}
+.chair-philosophy{margin-top:42px}.chair-ph-title{text-align:center;margin-bottom:23px;position:relative}
+.chair-ph-title span{display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(15px,2vw,25px);font-weight:700;color:#e7c478;letter-spacing:.08em}
+.chair-ph-title span:before,.chair-ph-title span:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d5af60)}.chair-ph-title span:after{background:linear-gradient(90deg,#d5af60,transparent)}
+.chair-ph-title h2{font-size:18px;margin:7px 0;color:#e5eaf2;letter-spacing:.08em}
+.chair-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chair-value{position:relative;display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;align-items:center;padding:24px 20px;border:1px solid #b99b62;border-radius:12px;background:linear-gradient(145deg,#304762,#14263e 60%,#101a2a);box-shadow:inset 0 1px 0 #f4d89855,0 8px 24px #0004;overflow:hidden}
+.chair-value:after{content:"";position:absolute;bottom:0;right:0;width:58px;height:2px;background:#f4d38b;box-shadow:0 0 14px 2px #e4b65c}
+.chair-value-icon{color:#e8c77c;display:grid;place-items:center;filter:drop-shadow(0 4px 8px #cfa65355)}.chair-value-icon svg{max-width:58px;max-height:58px}
+.chair-value-en{color:#d8bd82;font-size:10px;letter-spacing:.05em}.chair-value h3{color:#f3d38d;font-size:19px;line-height:1.4;margin:7px 0;word-break:keep-all}.chair-value p{color:#e1e8f1;font-size:14px;line-height:1.65;margin:0;word-break:keep-all}
+@media(max-width:1100px){.chair-layout{grid-template-columns:minmax(200px,.8fr) minmax(0,2fr);gap:20px}.chair-columns{grid-template-columns:1fr}.chair-value{grid-template-columns:1fr;gap:10px;align-items:start}.chair-value-icon{justify-content:start}}
+@media(max-width:700px){.editorial-chair{padding:24px 0 36px}.chair-frame{padding:0 18px}.chair-layout{grid-template-columns:1fr}.chair-portrait{max-width:330px;width:100%;margin:0 auto}.chair-heading{gap:8px}.chair-panel{padding:18px}.chair-panel p{font-size:15px}.chair-values{grid-template-columns:1fr;gap:12px}.chair-value{grid-template-columns:60px minmax(0,1fr);align-items:center}.chair-ph-title span{gap:7px;letter-spacing:0}.chair-quote{padding:14px}.chair-orbit{width:350px;height:300px}}
