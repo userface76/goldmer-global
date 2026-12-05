@@ -1,0 +1,13 @@
+/* GOLDMER shared header: preserve approved logo alignment across all routes. */
+@media(min-width:1450px){
+#header .header-shell{padding-left:clamp(24px,calc((100vw - 1120px)/2),270px);padding-right:24px;gap:14px;max-width:none}
+#header .nav{gap:clamp(6px,.65vw,12px);justify-content:flex-end;min-width:0}
+#header .nav summary{font-size:16px;letter-spacing:-.055em;white-space:nowrap}
+#header .header-brand span{font-size:22px}
+#header .header-actions{flex-shrink:0}
+html[lang=en] #header .header-shell{padding-left:24px}
+html[lang=en] #header .nav summary{font-size:13px;white-space:normal;letter-spacing:0}
+}
+@media(min-width:1251px) and (max-width:1449px){#header .header-shell{padding:0 24px;gap:12px}#header .nav summary{font-size:16px}}
+#header .brand-mark{width:40px;height:40px;max-width:40px;max-height:40px;flex:none}
+@media(max-width:480px){#header .brand-mark{width:29px;height:29px}}
