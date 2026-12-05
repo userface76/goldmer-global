@@ -65,3 +65,24 @@
 .chair-value-en{color:#d8bd82;font-size:10px;letter-spacing:.05em}.chair-value h3{color:#f3d38d;font-size:19px;line-height:1.4;margin:7px 0;word-break:keep-all}.chair-value p{color:#e1e8f1;font-size:14px;line-height:1.65;margin:0;word-break:keep-all}
 @media(max-width:1100px){.chair-layout{grid-template-columns:minmax(200px,.8fr) minmax(0,2fr);gap:20px}.chair-columns{grid-template-columns:1fr}.chair-value{grid-template-columns:1fr;gap:10px;align-items:start}.chair-value-icon{justify-content:start}}
 @media(max-width:700px){.editorial-chair{padding:24px 0 36px}.chair-frame{padding:0 18px}.chair-layout{grid-template-columns:1fr}.chair-portrait{max-width:330px;width:100%;margin:0 auto}.chair-heading{gap:8px}.chair-panel{padding:18px}.chair-panel p{font-size:15px}.chair-values{grid-template-columns:1fr;gap:12px}.chair-value{grid-template-columns:60px minmax(0,1fr);align-items:center}.chair-ph-title span{gap:7px;letter-spacing:0}.chair-quote{padding:14px}.chair-orbit{width:350px;height:300px}}
+
+
+/* Header alignment and typography refinement */
+@media(min-width:1450px){
+  #header .header-shell{max-width:none;padding-left:max(28px,calc((100vw - 1120px)/2));padding-right:22px;gap:20px;min-height:76px}
+  #header .header-brand{gap:9px}
+  #header .header-brand span{font-size:22px}
+  #header .nav{gap:clamp(8px,.85vw,16px);justify-content:flex-end}
+  #header .nav summary{font-size:15px;font-weight:700;letter-spacing:-.045em}
+  #header .drop a{font-size:14px}
+  #header .language-select{padding-left:12px}
+  html[lang=en] #header .nav summary{font-size:12px;white-space:normal;letter-spacing:0}
+  html[lang=en] #header .header-shell{padding-left:28px}
+}
+@media(min-width:1251px) and (max-width:1449px){
+  #header .header-shell{padding:0 24px;gap:15px}
+  #header .nav{gap:10px}
+  #header .nav summary{font-size:14px;font-weight:700;letter-spacing:-.04em}
+  html[lang=en] #header .nav summary{font-size:11px;white-space:normal;letter-spacing:0}
+}
+@media(max-width:1250px){#header .nav summary{font-size:15px;font-weight:700}#header .drop a{font-size:14px}}
