@@ -92,3 +92,21 @@
 @media(min-width:1251px) and (max-width:1449px){#header .nav summary{font-size:16px}html[lang=en] #header .nav summary{font-size:12px}}
 #header .drop a{font-size:15px}
 @media(max-width:1250px){#header .nav summary{font-size:17px}}
+
+
+/* Desktop homepage viewport-sized sections; retain normal scrolling on mobile. */
+@media(min-width:1251px) and (min-height:600px){
+  body:has(#main > #services) #header{position:sticky;top:0;z-index:20}
+  #main:has(> #services) > .hero{min-height:calc(100vh - 77px);min-height:calc(100dvh - 77px);height:auto}
+  #main > #services{min-height:calc(100vh - 77px);min-height:calc(100dvh - 77px);display:flex;align-items:center;padding:clamp(24px,4vh,56px) 0;scroll-margin-top:77px}
+  #services > .wrap{width:100%}
+  #services .quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.5vw,24px);margin-top:clamp(16px,3vh,36px)}
+  #services .quick .tile{min-height:clamp(110px,20vh,210px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px}
+  #services .quick .tile .icon{font-size:clamp(30px,3vw,48px);line-height:1.2}
+  #services .quick .tile h3{font-size:clamp(17px,1.35vw,23px);margin:12px 0 0;word-break:keep-all}
+  #services .quick .tile p:empty{display:none}
+  #services h2{font-size:clamp(30px,3vw,46px)}
+  #main:has(> #services) > .hero .hero-art{object-fit:cover;object-position:center center}
+  #header .header-shell{padding-left:clamp(24px,calc((100vw - 1480px)/2),160px)}
+}
+html[lang=ko] .hero h1{word-break:keep-all;overflow-wrap:break-word}
