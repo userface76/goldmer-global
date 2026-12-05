@@ -3,7 +3,8 @@ const values=[["FUNDAMENTAL VALUE KEEPER",["기본에 충실한 회사","Faithfu
 
 const icons=['<path d="M32 53V28M32 36C10 36 8 18 8 12c15 0 24 9 24 24ZM32 29C32 14 43 7 56 7c0 14-8 22-24 22ZM17 54h30"/>','<circle cx="32" cy="32" r="23"/><ellipse cx="32" cy="32" rx="11" ry="23"/><path d="M9 32h46M13 20h38M13 44h38"/>','<path d="M8 54h48M13 48V36h9v12M28 48V26h9v22M43 48V16h9v32M10 26l15-9 12 2L54 5M43 5h11v11"/>'];
 const icon=i=>'<svg width="58" height="58" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[i]+'</svg>';
-export function chairmanPage(lang){
+export function chairmanPage(lang){if(lang==='ko')return '<section class="chairman-image-page"><img src="./images/chairman-message-ko.webp" width="1672" height="881" alt="회장 인사말 및 골드메르 3대 경영철학" style="display:block;width:100%;height:auto;max-width:1672px;margin:0 auto" onerror="this.parentElement.outerHTML=document.getElementById(\'chairman-fallback\').innerHTML"><template id="chairman-fallback">'+chairmanTextPage(lang)+'</template><div class="chairman-image-transcript" style="max-width:1100px;margin:0 auto;padding:12px 24px"><details><summary>인사말 전문 보기</summary>'+chairmanTextPage(lang)+'</details></div></section>';return chairmanTextPage(lang);}
+function chairmanTextPage(lang){
 const t=a=>a[lang==='en'?1:lang==='cn'?2:0];
 const name=t(['골드메르 회장 이 근 조','Lee Keun-jo · Chairman, GOLDMER','GOLDMER 会长（Lee Keun-jo）']);
 const heading=t(['회장 인사말','Chairman’s Message','会长致辞']);
