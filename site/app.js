@@ -1,4 +1,4 @@
-import {chairmanPage} from './chairman.js?v=20261205-editorial1';
+import {chairmanPage} from './chairman.js?v=20261205-image2';
 import {divisionPage} from './divisions.js';
 import {menus} from './navigation.js';
 const $=s=>document.querySelector(s);
