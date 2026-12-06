@@ -196,3 +196,6 @@ html[lang=ko] .hero h1{word-break:keep-all;overflow-wrap:break-word}
 .gm-history-card p{font-size:16px;line-height:1.8;margin:0 0 12px;word-break:keep-all}
 .gm-history-card a{color:#e4c37a;font-size:13px}
 @media(max-width:700px){.gm-history-body{padding:40px 16px}.gm-history-list article{grid-template-columns:72px minmax(0,1fr);gap:18px}.gm-history-list article:before{left:72px}.gm-history-list article:after{left:67px}.gm-history-year{font-size:23px}.gm-history-card{padding:16px}.gm-history-card p{font-size:15px}}
+
+/* Organization chart V1: independent page layout */
+.gm-org{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 20px;background:radial-gradient(ellipse at top,#203650,#0b1523 75%);min-height:calc(100svh - 77px);box-sizing:border-box}.gm-org-caption{text-align:center}.gm-org-caption h1{font-size:clamp(22px,2vw,32px);margin:5px 0}.gm-org-caption p{margin:3px 0;color:#e4c37a;font-size:13px}.gm-org-image{display:flex;justify-content:center;width:100%;min-width:0}.gm-org-image img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 225px);object-fit:contain;border-radius:5px}.gm-org-expand{font-size:14px;color:#e4c37a;padding:6px 12px}@media(max-width:760px){.gm-org{min-height:0;padding:24px 12px}.gm-org-image img{max-height:none;width:100%}}
