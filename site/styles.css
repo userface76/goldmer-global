@@ -178,3 +178,21 @@ html[lang=ko] .hero h1{word-break:keep-all;overflow-wrap:break-word}
 .gm-vision .gm-vision-note{font-size:13px;color:#c4cfdf}
 .gm-vision-down{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:34px;color:#e8c77c;text-decoration:none;line-height:1;padding:8px 15px}
 @media(max-width:760px){.gm-vision .gm-chapter{min-height:auto;padding:55px 16px 70px}.gm-vision .gm-v-hero,.gm-vision .gm-v-mission{min-height:65svh}.gm-strategy-grid,.gm-road-grid{grid-template-columns:1fr}.gm-strategy-grid article{min-height:210px}.gm-vision .gm-chapter h2{font-size:32px}.gm-road-grid{margin:24px 0}}
+
+
+/* Corporate history: independent page styles */
+.gm-history .company-hero{min-height:clamp(340px,48vh,520px)}
+.gm-history-body{padding:64px 24px 80px;background:radial-gradient(ellipse at top,#203954,#0b1523 65%)}
+.gm-history-body>.wrap{max-width:1080px;margin:auto}
+.gm-history-body h2{font-size:clamp(26px,3vw,40px);color:#f2d18a}
+.gm-history-list{margin:40px 0;position:relative}
+.gm-history-list article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:30px;position:relative;padding:0 0 24px}
+.gm-history-list article:before{content:"";position:absolute;left:128px;top:0;bottom:0;width:1px;background:#c6a45f70}
+.gm-history-list article:after{content:"";position:absolute;left:123px;top:29px;width:11px;height:11px;border-radius:50%;background:#f1ce83;box-shadow:0 0 14px #e8c77c77}
+.gm-history-year{font-size:36px;font-weight:750;color:#e8c77c;line-height:1.3;padding-top:15px}
+.gm-history-card{border:1px solid #b49a5566;border-radius:12px;padding:24px 28px;background:linear-gradient(135deg,#20364f,#101e32)}
+.gm-history-card small{color:#e4c37a;letter-spacing:.04em}
+.gm-history-card h3{font-size:clamp(20px,2vw,27px);margin:8px 0 12px;color:#fff;word-break:keep-all}
+.gm-history-card p{font-size:16px;line-height:1.8;margin:0 0 12px;word-break:keep-all}
+.gm-history-card a{color:#e4c37a;font-size:13px}
+@media(max-width:700px){.gm-history-body{padding:40px 16px}.gm-history-list article{grid-template-columns:72px minmax(0,1fr);gap:18px}.gm-history-list article:before{left:72px}.gm-history-list article:after{left:67px}.gm-history-year{font-size:23px}.gm-history-card{padding:16px}.gm-history-card p{font-size:15px}}
