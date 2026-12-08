@@ -11,3 +11,33 @@ html[lang=en] #header .nav summary{font-size:13px;white-space:normal;letter-spac
 @media(min-width:1251px) and (max-width:1449px){#header .header-shell{padding:0 24px;gap:12px}#header .nav summary{font-size:16px}}
 #header .brand-mark{width:40px;height:40px;max-width:40px;max-height:40px;flex:none}
 @media(max-width:480px){#header .brand-mark{width:29px;height:29px}}
+
+/* Desktop rollover: staggered menu entrance, with reduced-motion support. */
+@media(min-width:1251px) and (hover:hover) and (pointer:fine){
+#header .nav details[open] .drop{animation:gmDropIn .20s ease-out both;max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+#header .nav details[open] .drop a{animation:gmItemIn .18s ease-out both;animation-delay:calc(var(--gm-order,0) * 28ms)}
+#header .drop a:nth-child(1){--gm-order:0}
+#header .drop a:nth-child(2){--gm-order:1}
+#header .drop a:nth-child(3){--gm-order:2}
+#header .drop a:nth-child(4){--gm-order:3}
+#header .drop a:nth-child(5){--gm-order:4}
+#header .drop a:nth-child(6){--gm-order:5}
+#header .drop a:nth-child(7){--gm-order:6}
+#header .drop a:nth-child(8){--gm-order:7}
+#header .drop a:nth-child(9){--gm-order:8}
+#header .drop a:nth-child(10){--gm-order:9}
+#header .drop a:nth-child(11){--gm-order:10}
+#header .drop a:nth-child(12){--gm-order:10}
+#header .drop a:nth-child(13){--gm-order:10}
+#header .drop a:nth-child(14){--gm-order:10}
+#header .drop a:nth-child(15){--gm-order:10}
+#header .drop a:nth-child(16){--gm-order:10}
+#header .drop a:nth-child(17){--gm-order:10}
+#header .drop a:nth-child(18){--gm-order:10}
+#header .drop a:nth-child(19){--gm-order:10}
+#header .drop a:nth-child(20){--gm-order:10}
+#header .nav summary:focus-visible{outline:2px solid #e8c77c;outline-offset:2px}
+}
+@keyframes gmDropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gmItemIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#header .nav details[open] .drop,#header .nav details[open] .drop a{animation:none!important}}
