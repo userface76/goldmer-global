@@ -39,6 +39,19 @@ $('.mobile-toggle').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('.
 $('#header-language').onchange=e=>{lang=e.currentTarget.value;localStorage.setItem('goldmer-lang',lang);render(false)};
 document.querySelectorAll('.nav details').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.nav details').forEach(o=>{if(o!==d)o.open=false})});d.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{d.open=false;$('.nav').classList.remove('open');$('.mobile-toggle').setAttribute('aria-expanded','false')}))});
 $('#header').onkeydown=e=>{if(e.key==='Escape'){document.querySelectorAll('.nav details').forEach(d=>d.open=false);$('.nav').classList.remove('open');$('.mobile-toggle').setAttribute('aria-expanded','false')}};
+// Desktop rollover navigation: preserve native details click and keyboard behavior.
+const nav=$('#nav'), desktopHover=matchMedia('(min-width:1251px) and (hover:hover) and (pointer:fine)');
+let hoverOpenTimer,hoverCloseTimer;
+const cancelHover=()=>{clearTimeout(hoverOpenTimer);clearTimeout(hoverCloseTimer)};
+nav.querySelectorAll('details').forEach(d=>{
+ d.addEventListener('pointerenter',e=>{if(!desktopHover.matches||e.pointerType==='touch')return;cancelHover();hoverOpenTimer=setTimeout(()=>{if(!d.isConnected||!desktopHover.matches||!d.matches(':hover'))return;nav.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false});d.open=true},140)});
+ d.addEventListener('pointerleave',e=>{if(!desktopHover.matches||e.pointerType==='touch')return;cancelHover();hoverCloseTimer=setTimeout(()=>{if(d.isConnected&&!nav.matches(':hover')&&!d.contains(document.activeElement))d.open=false},260)});
+ d.addEventListener('click',cancelHover);
+});
+nav.addEventListener('pointerleave',e=>{if(!desktopHover.matches||e.pointerType==='touch')return;cancelHover();hoverCloseTimer=setTimeout(()=>{if(!nav.isConnected||nav.matches(':hover'))return;nav.querySelectorAll('details').forEach(d=>{if(!d.contains(document.activeElement))d.open=false})},260)});
+nav.addEventListener('focusout',e=>{if(desktopHover.matches&&!nav.contains(e.relatedTarget)&&!nav.matches(':hover')){cancelHover();nav.querySelectorAll('details').forEach(d=>d.open=false)}});
+$('#header').addEventListener('keydown',e=>{if(e.key==='Escape')cancelHover()});
+
 }
 function hero(){const s=slides[slide];$('.hero').innerHTML='<img class="hero-art" src="./images/hero-'+(slide+1)+'.svg" alt=""><div class="wrap hero-content"><div class="eyebrow">'+s[0]+'</div><h1>'+t(s[1])+'</h1><p>GOLDMER GLOBAL</p><a class="cta" href="'+url(s[2])+'">'+t(['사업 소개','Explore business','了解业务'])+' →</a></div><div class="wrap controls"><button id="prev" aria-label="Previous slide">‹</button><div class="dots">'+slides.map((_,i)=>'<button data-slide="'+i+'" aria-label="Slide '+(i+1)+'" aria-current="'+(slide===i)+'"></button>').join('')+'</div><button id="next" aria-label="Next slide">›</button><button id="pause" aria-label="'+(paused?'Play':'Pause')+'">'+(paused?'▶':'Ⅱ')+'</button></div>';
 if(slide<5){const img=$('.hero-art');const fallback=img.getAttribute('src');img.addEventListener('error',()=>{img.src=fallback},{once:true});img.src='./images/hero-'+(slide+1)+'.webp';}
