@@ -76,13 +76,6 @@ export const menus = [
         "cn": "全球综合商城"
       },
       {
-        "id": "shopping-2",
-        "label": "109개국 국가별 쇼핑몰",
-        "status": "planned",
-        "en": "Country stores",
-        "cn": "国家商城"
-      },
-      {
         "id": "shopping-3",
         "label": "중국 랑팡 쇼핑몰",
         "status": "planned",
