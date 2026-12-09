@@ -84,10 +84,10 @@ export const menus = [
       },
       {
         "id": "shopping-4",
-        "label": "한국 브랜드관",
+        "label": "한국관",
         "status": "planned",
-        "en": "Korean brands",
-        "cn": "韩国品牌馆"
+        "en": "Korea pavilion",
+        "cn": "韩国馆"
       },
       {
         "id": "shopping-5",
