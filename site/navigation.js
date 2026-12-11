@@ -489,10 +489,10 @@ export const menus = [
       },
       {
         "id": "support-3",
-        "label": "보도자료",
-        "status": "planned",
-        "en": "Press releases",
-        "cn": "新闻稿"
+        "label": "언론보도",
+        "status": "published",
+        "en": "Media coverage",
+        "cn": "媒体报道"
       },
       {
         "id": "support-4",
