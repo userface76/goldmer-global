@@ -65,7 +65,8 @@ export default {async fetch(request,env){
    const limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit'))||50)),offset=Math.max(0,Number(url.searchParams.get('offset'))||0);
    const order=url.searchParams.get('order')==='asc'?'ASC':'DESC';
    const results=await env.DB.prepare('SELECT * FROM posts WHERE '+where.join(' AND ')+' ORDER BY published_date '+order+',id '+order+' LIMIT ? OFFSET ?').bind(...args,limit,offset).all();
-   return json({posts:results.results.map(post)});
+   const total=(await env.DB.prepare('SELECT COUNT(*) AS total FROM posts WHERE '+where.join(' AND ')).bind(...args).first()).total;
+   return json({posts:results.results.map(post),total});
   }
   if(adminList&&request.method==='POST'){
    if(Number(request.headers.get('Content-Length'))>150000)return json({error:'본문이 너무 큽니다.'},413);
