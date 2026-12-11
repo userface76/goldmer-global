@@ -481,13 +481,6 @@ export const menus = [
         "cn": "公告"
       },
       {
-        "id": "support-2",
-        "label": "기업 뉴스",
-        "status": "planned",
-        "en": "Corporate news",
-        "cn": "企业新闻"
-      },
-      {
         "id": "support-3",
         "label": "언론보도",
         "status": "published",
