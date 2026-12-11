@@ -27,7 +27,7 @@ if(!['ko','en','cn'].includes(lang))lang='ko';
 const t=a=>a[lang==='ko'?0:lang==='en'?1:2], label=m=>lang==='ko'?m.ko:lang==='en'?m.en:m.cn, item=m=>lang==='ko'?m.label:lang==='en'?m.en:m.cn, url=id=>'#/'+(menus.find(m=>m.id===id)?.items[0]?.id||id);
 const slides=[
 ['GLOBAL VISION',['세계를 연결하고 새로운 가치를 창조합니다.','Connecting the World, Creating New Value.','连接世界，创造新价值。'],'about'],
-['GLOBAL COMMERCE',['하나의 플랫폼, 109개국을 향한 도전','One platform, a vision for 109 countries','一个平台，面向109个国家'],'shopping'],
+['GLOBAL COMMERCE',['하나의 플랫폼, 세상을 향한 도전','One platform, a challenge to the world','一个平台，向世界发起挑战'],'shopping'],
 ['LIVE SHOPPING',['세계와 실시간으로 만나는 홈쇼핑','Live commerce, global connection','直播购物，连接全球'],'live'],
 ['GLOBAL TRADE',['글로벌 유통과 무역의 새로운 연결','Connecting global trade and distribution','连接全球贸易与流通'],'trade'],
 ['AI & TECHNOLOGY',['인공지능으로 연결되는 글로벌 비즈니스','AI-powered global business','AI驱动的全球商业'],'technology']];

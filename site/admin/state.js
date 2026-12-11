@@ -12,7 +12,7 @@ for(const b of d.banners)if(!str(b.title,200)||!b.title.trim()||!str(b.subtitle,
 return d;}
 export function makeSeed(products,notices,faqs){return {schemaVersion:1,updatedAt:null,products:products.map(p=>({id:p.id,name:p.name[0],brand:p.brand,category:p.category,description:p.description[0],price:p.price||0,originalPrice:p.originalPrice||0,image:p.image.replace(/^\.\//,'/'),enabled:true,collections:['hit','recommend','new','popular','sale']})),notices:notices.map(n=>({...n,enabled:true})),faqs:faqs.map((f,i)=>({id:'faq-'+(i+1),category:f.category,question:f.q,answer:f.a,enabled:true})),banners:[
 {id:'hero-1',title:'세계를 연결하고 새로운 가치를 창조합니다.',subtitle:'GOLDMER GLOBAL',image:'/images/hero-1.webp',href:'#/about-1',placement:'main',order:1,enabled:true},
-{id:'hero-2',title:'하나의 플랫폼, 109개국을 향한 도전',subtitle:'글로벌 확장 비전',image:'/images/hero-2.webp',href:'#/shopping-1',placement:'main',order:2,enabled:true},
+{id:'hero-2',title:'하나의 플랫폼, 세상을 향한 도전',subtitle:'글로벌 확장 비전',image:'/images/hero-2.webp',href:'#/shopping-1',placement:'main',order:2,enabled:true},
 {id:'hero-3',title:'세계와 실시간으로 만나는 홈쇼핑',subtitle:'GLOBAL LIVE SHOPPING',image:'/images/hero-3.webp',href:'#/live-1',placement:'main',order:3,enabled:true},
 {id:'hero-4',title:'글로벌 유통과 무역의 새로운 연결',subtitle:'GLOBAL TRADE',image:'/images/hero-4.webp',href:'#/trade-1',placement:'main',order:4,enabled:true},
 {id:'hero-5',title:'인공지능으로 연결되는 글로벌 비즈니스',subtitle:'AI & TECHNOLOGY',image:'/images/hero-5.webp',href:'#/technology-1',placement:'main',order:5,enabled:true},
