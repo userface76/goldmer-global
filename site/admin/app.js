@@ -1,3 +1,4 @@
+import {extensionNames,extensionPage,bindExtension} from './sections.js?v=20261211-dashboard2';
 
 import {products} from '../shop-products.js';
 import {supportNotices,supportFaqs} from '../shopping-support.js';
@@ -5,7 +6,7 @@ import {STORAGE_KEY,makeSeed,validateDraft,upsert,safeImage} from './state.js?v=
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seed=makeSeed(products,supportNotices,supportFaqs);let data=structuredClone(seed),section='dashboard',editing=null,imported=null;let startMessage='';
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)data=validateDraft(JSON.parse(saved));}catch{startMessage='저장된 초안을 읽지 못했습니다. 원본 자료를 표시합니다. 백업 파일을 확인해 주세요.';}
-const names={dashboard:'관리자 메인',products:'상품 관리',notices:'공지사항 관리',faqs:'FAQ 관리',banners:'배너 관리'};
+const names={...extensionNames,dashboard:'관리자 메인',products:'상품 관리',notices:'공지사항 관리',faqs:'FAQ 관리',banners:'배너 관리'};
 const cats={kitchen:'주방가전',digital:'디지털·태블릿',living:'가구·리빙',wellness:'건강·생활',luxury:'명품',other:'기타'},groups={hit:'히트',recommend:'추천',new:'최신',popular:'인기',sale:'할인'};
 function notify(msg,error=false){const el=$('#status');el.textContent=msg;el.className=error?'status error':'status';}
 function commit(next,message){validateDraft(next);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch{throw Error('브라우저 저장 공간이 부족하거나 저장이 차단됐습니다. 백업을 내려받고 브라우저 설정을 확인하세요.');}data=next;notify(message+' · 공개 사이트에는 반영되지 않았습니다.');}
@@ -28,12 +29,12 @@ $('#edit-form').onsubmit=e=>{e.preventDefault();try{const item=readForm();commit
 $('#preview-button').onclick=()=>{try{const item=readForm();validateDraft(upsert(data,key,item));$('#item-preview').innerHTML=rowPreview(item,key);}catch(error){notify(error.message,true);}};
 panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});panel.querySelector('input:not([readonly])')?.focus();}
 function readForm(){const f=new FormData($('#edit-form')),key=editing.key;const item={...editing.item,enabled:f.get('enabled')==='on'};const fields=key==='products'?['name','brand','category','description','image']:key==='notices'?['title','category','date','body']:key==='faqs'?['question','category','answer']:['title','subtitle','image','href','placement'];fields.forEach(k=>item[k]=String(f.get(k)||'').trim());if(key==='products'){item.price=Number(f.get('price'));item.originalPrice=Number(f.get('originalPrice'));item.collections=f.getAll('collections');}if(key==='banners')item.order=Number(f.get('order'));return item;}
-function render(){document.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-current',b.dataset.section===section?'page':'false'));$('#main').innerHTML=section==='dashboard'?dashboard():listPage(section);$('#section-name').textContent=names[section];if(section!=='dashboard')$('#list-search').oninput=e=>$('#list-body').innerHTML=tableRows(section,e.target.value);}
+function render(){document.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-current',b.dataset.section===section?'page':'false'));$('#main').innerHTML=section==='dashboard'?dashboard():['products','notices','faqs','banners'].includes(section)?listPage(section):extensionPage(section);$('#section-name').textContent=names[section];bindExtension(render,notify);if($('#list-search'))$('#list-search').oninput=e=>$('#list-body').innerHTML=tableRows(section,e.target.value);}
 function exportDraft(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='goldmer-content-draft-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('콘텐츠 백업을 내려받았습니다. 공개 사이트는 변경되지 않았습니다.');}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.section){section=b.dataset.section;editing=null;render();return;}if(b.dataset.new){openEditor(b.dataset.new,blank(b.dataset.new));return;}if(b.dataset.edit){openEditor(section,data[section].find(x=>x.id===b.dataset.edit));return;}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.section){section=b.dataset.section;location.hash=section;editing=null;render();return;}if(b.dataset.new){openEditor(b.dataset.new,blank(b.dataset.new));return;}if(b.dataset.edit){openEditor(section,data[section].find(x=>x.id===b.dataset.edit));return;}});
 $('#export-draft').onclick=exportDraft;
 $('#import-file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>4*1024*1024)throw Error('백업 파일은 4MB 이하여야 합니다.');imported=validateDraft(JSON.parse(await file.text()));$('#import-summary').textContent='상품 '+imported.products.length+'개 · 공지 '+imported.notices.length+'개 · FAQ '+imported.faqs.length+'개 · 배너 '+imported.banners.length+'개. 현재 브라우저 초안을 교체합니다. 먼저 기존 초안을 내보내 두세요.';$('#import-dialog').showModal();}catch(error){notify('가져오기 실패: '+error.message,true);}finally{e.target.value='';}};
 $('#cancel-import').onclick=()=>{$('#import-dialog').close();imported=null;};
 $('#confirm-import').onclick=()=>{try{commit(imported,'백업을 브라우저 초안으로 가져왔습니다');$('#import-dialog').close();imported=null;render();}catch(error){notify(error.message,true);}};
 window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)notify('다른 탭에서 초안이 변경되었습니다. 저장 전 페이지를 새로고침해 최신 내용을 확인하세요.',true);});
-render();if(startMessage)notify(startMessage,true);
+window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(names[next]){section=next;render();}});if(names[location.hash.slice(1)])section=location.hash.slice(1);render();if(startMessage)notify(startMessage,true);
