@@ -525,14 +525,14 @@ export const menus = [
       {
         "id": "support-9",
         "label": "이용약관",
-        "status": "planned",
+        "status": "published",
         "en": "Terms",
         "cn": "使用条款"
       },
       {
         "id": "support-10",
         "label": "개인정보처리방침",
-        "status": "planned",
+        "status": "published",
         "en": "Privacy policy",
         "cn": "隐私政策"
       }
