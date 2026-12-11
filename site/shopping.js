@@ -1,4 +1,4 @@
-import {legacyArticles,legacyHref,legacyTabs,archivePage,bindArchive} from './shop-archive.js?v=20261211-archive2';
+import {legacyArticles,legacyHref,legacyTabs,archivePage,bindArchive} from './shop-archive.js?v=20261211-restore1';
 import {supportContent,bindSupport} from './shopping-support.js?v=20261209-support1';
 
 import {products} from './shop-products.js?v=20261209-channels1';
