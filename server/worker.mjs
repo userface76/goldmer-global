@@ -1,4 +1,5 @@
 import seed from './seed.json';
+import pressSummaries from './press-summaries.json';
 const schema=[
 `CREATE TABLE IF NOT EXISTS board_migrations(id TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
 `CREATE TABLE IF NOT EXISTS boards(id TEXT PRIMARY KEY,name TEXT NOT NULL)`,
@@ -9,12 +10,18 @@ let ready;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 async function initialize(db){
  await db.prepare(schema[0]).run();
- if(await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('initial-v1').first())return;
+ if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('initial-v1').first()){
  const statements=schema.slice(1).map(s=>db.prepare(s));
  for(const b of seed.boards)statements.push(db.prepare('INSERT OR IGNORE INTO boards(id,name) VALUES(?,?)').bind(b.id,b.name));
- for(const p of seed.posts)statements.push(db.prepare('INSERT OR IGNORE INTO posts(id,board_id,category,title,body,published_date,status,source_url,extra) VALUES(?,?,?,?,?,?,?,?,?)').bind(p.id,p.board_id,p.category,p.title,p.body,p.published_date,p.status,p.source_url,JSON.stringify({links:p.links,attachments:p.attachments,cover:p.cover,replies:p.replies})));
+ for(const p of seed.posts)statements.push(db.prepare('INSERT OR IGNORE INTO posts(id,board_id,category,title,body,published_date,status,source_url,extra) VALUES(?,?,?,?,?,?,?,?,?)').bind(p.id,p.board_id,p.category,p.title,p.body,p.published_date,p.status,p.source_url,JSON.stringify({links:p.links,attachments:p.attachments,cover:p.cover,replies:p.replies,outlet:p.outlet,dateBasis:p.dateBasis,note:p.note})));
  statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('initial-v1'));
  await db.batch(statements);
+ }
+ if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('press-summaries-v1').first()){
+  const statements=pressSummaries.map(p=>db.prepare('UPDATE posts SET body=?,extra=json_patch(extra,?),version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND body=?').bind(p.body,JSON.stringify(p.metadata),p.id,p.oldBody));
+  statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('press-summaries-v1'));
+  await db.batch(statements);
+ }
 }
 async function authorized(request,env){
  if(typeof env.ADMIN_TOKEN!=='string'||env.ADMIN_TOKEN.length<32)return false;
