@@ -1,4 +1,5 @@
 import seed from './seed.json';
+import pressImages from './press-images.json';
 import pressSummaries from './press-summaries.json';
 const schema=[
 `CREATE TABLE IF NOT EXISTS board_migrations(id TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
@@ -20,6 +21,11 @@ async function initialize(db){
  if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('press-summaries-v1').first()){
   const statements=pressSummaries.map(p=>db.prepare('UPDATE posts SET body=?,extra=json_patch(extra,?),version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND body=?').bind(p.body,JSON.stringify(p.metadata),p.id,p.oldBody));
   statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('press-summaries-v1'));
+  await db.batch(statements);
+ }
+ if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('press-images-v1').first()){
+  const statements=pressImages.map(({id,...metadata})=>db.prepare("UPDATE posts SET extra=json_patch(extra,?),version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND COALESCE(json_extract(extra,'$.image'),'')=''").bind(JSON.stringify(metadata),id));
+  statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('press-images-v1'));
   await db.batch(statements);
  }
 }
