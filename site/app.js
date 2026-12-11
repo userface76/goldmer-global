@@ -11,7 +11,7 @@ block('05 · GOLDMER GLOBAL AT A GLANCE',['골드메르 글로벌 조직 규모'
 function organizationPage(lang){const l=lang==='ko'?['국내외 조직도','1차 통합 조직도 (V1.0)','원본 이미지 확대']:lang==='cn'?['国内外组织架构','第一版组织架构（韩文）','查看原图']:['Global organization','Version 1.0 organization chart (Korean)','View full-size chart'];const src='/images/goldmer-organization-v1-ko.webp.png';return '<section class="gm-org"><div class="gm-org-caption"><div class="eyebrow">GOLDMER GLOBAL ORGANIZATION</div><h1>'+l[0]+'</h1><p>'+l[1]+'</p></div><a class="gm-org-image" href="'+src+'" target="_blank" rel="noopener noreferrer" aria-label="'+l[2]+'"><img src="'+src+'" alt="'+l[1]+'" width="1408" height="1056"></a><a class="gm-org-expand" href="'+src+'" target="_blank" rel="noopener noreferrer">'+l[2]+' ↗</a></section>';}
 import {shopPage as modernShopPage,bindShop as bindModernShop} from './shopping-modern.js?v=20261209-channels1';
 import {shoppingChannelPage} from './shopping-channels.js?v=20261209-channels1';
-import {shopPage,bindShop} from './shopping.js?v=20261211-restore1';
+import {shopPage,bindShop} from './shopping.js?v=20261211-hub1';
 import {networkPage} from './network.js?v=20261208-network1';
 import {historyPage} from './history.js?v=20261206-history1';
 import {visionPage} from './vision.js?v=20261206-vision2';
