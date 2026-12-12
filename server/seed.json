@@ -35,6 +35,10 @@
     {
       "id": "events",
       "name": "행사·갤러리"
+    },
+    {
+      "id": "people",
+      "name": "인물 데이터베이스"
     }
   ],
   "posts": [

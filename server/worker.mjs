@@ -1,4 +1,5 @@
 import seed from './seed.json';
+import peoplePacked from './people-seed.js';
 import pressImages from './press-images.json';
 import pressSummaries from './press-summaries.json';
 const schema=[
@@ -30,6 +31,14 @@ async function initialize(db){
  }
  if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('managed-boards-v1').first()){
   await db.batch([db.prepare('INSERT INTO boards(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind('news','언론보도'),db.prepare('INSERT INTO boards(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind('notice','공지사항'),db.prepare('INSERT INTO boards(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind('updates','사업소식'),db.prepare('INSERT INTO boards(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind('events','행사·갤러리'),db.prepare('INSERT INTO boards(id,name) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name').bind('files','자료실'),db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('managed-boards-v1')]);
+ }
+ if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('people-archive-v1').first()){
+  const binary=atob(peoplePacked),compressed=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+  const people=JSON.parse(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const statements=[db.prepare('INSERT OR IGNORE INTO boards(id,name) VALUES(?,?)').bind('people','인물 데이터베이스')];
+  for(let i=0;i<people.length;i+=50)statements.push(db.prepare("INSERT OR IGNORE INTO posts(id,board_id,category,title,body,published_date,status,source_url,extra) SELECT json_extract(value,'$.id'),'people',json_extract(value,'$.category'),json_extract(value,'$.title'),json_extract(value,'$.body'),json_extract(value,'$.date'),'published',json_extract(value,'$.source'),json_extract(value,'$.extra') FROM json_each(?)").bind(JSON.stringify(people.slice(i,i+50))));
+  statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('people-archive-v1'));
+  await db.batch(statements);
  }
 }
 async function authorized(request,env){
@@ -70,6 +79,7 @@ export default {async fetch(request,env){
  if(!env.DB)return json({error:'D1 연결이 필요합니다.'},503);
  try{
   ready??=initialize(env.DB).catch(e=>{ready=undefined;throw e});await ready;
+  if(path==='/api/people/categories'&&request.method==='GET')return json({categories:(await env.DB.prepare("SELECT category,COUNT(*) AS total FROM posts WHERE board_id='people' AND status='published' GROUP BY category ORDER BY category").all()).results});
   if(path==='/api/boards'&&request.method==='GET')return json({boards:(await env.DB.prepare('SELECT * FROM boards').all()).results});
   if(path==='/api/admin/session'&&request.method==='GET')return json({authenticated:true});
   if(path==='/api/admin/overview'&&request.method==='GET')return json({counts:(await env.DB.prepare('SELECT board_id,status,COUNT(*) AS total FROM posts GROUP BY board_id,status').all()).results});

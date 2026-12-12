@@ -1,7 +1,7 @@
 import {pagination} from './pagination.js?v=20261212-admin1';
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={draft:'임시저장',published:'공개',archived:'보관'};
-const managed=['news','notice','updates','events','files'];
+const managed=['news','notice','updates','events','files','people'];
 export async function mountAdmin(root,{api,setToken,fetchFile}){
  let boards=[],selected='news',status='',query='',page=1,current=null,dirty=false,busy=false,generation=0,previews=[];
  const live=()=>location.hash==='#/board-admin'&&!!root.querySelector('#gm-admin');

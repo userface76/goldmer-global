@@ -209,7 +209,7 @@ export const portalMenus=[
   },
   {
     "label": "GM엔터",
-    "url": "https://goldmer.net/PD_168",
+    "url": "#/people",
     "items": [
       {
         "label": "GM엔터테인먼트 안내",
@@ -217,71 +217,71 @@ export const portalMenus=[
       },
       {
         "label": "인물 데이터베이스",
-        "url": "https://goldmer.net/PD_168"
+        "url": "#/people"
       },
       {
         "label": "CF 모델 (옌애인)",
-        "url": "https://goldmer.net/PD_168"
+        "url": "#/people-category-PD_168"
       },
       {
         "label": "CF 모델 (전문 기타)",
-        "url": "https://goldmer.net/PD_179"
+        "url": "#/people-category-PD_179"
       },
       {
         "label": "사회자 (MCㆍ아나운서)",
-        "url": "https://goldmer.net/PD_169"
+        "url": "#/people-category-PD_169"
       },
       {
         "label": "음악 (K-POP)",
-        "url": "https://goldmer.net/PD_170"
+        "url": "#/people-category-PD_170"
       },
       {
         "label": "음악 (대중 가수)",
-        "url": "https://goldmer.net/PD_171"
+        "url": "#/people-category-PD_171"
       },
       {
         "label": "음악 (70-80 가수)",
-        "url": "https://goldmer.net/PD_172"
+        "url": "#/people-category-PD_172"
       },
       {
         "label": "음악 (트로트)",
-        "url": "https://goldmer.net/PD_173"
+        "url": "#/people-category-PD_173"
       },
       {
         "label": "음악 (DJㆍ힙합ㆍ비트박스)",
-        "url": "https://goldmer.net/PD_174"
+        "url": "#/people-category-PD_174"
       },
       {
         "label": "음악 (기타 분야)",
-        "url": "https://goldmer.net/PD_175"
+        "url": "#/people-category-PD_175"
       },
       {
         "label": "댄스팀 (K-POP)",
-        "url": "https://goldmer.net/PD_176"
+        "url": "#/people-category-PD_176"
       },
       {
         "label": "댄스팀 (치어리더)",
-        "url": "https://goldmer.net/PD_177"
+        "url": "#/people-category-PD_177"
       },
       {
         "label": "댄스팀 (기타)",
-        "url": "https://goldmer.net/PD_178"
+        "url": "#/people-category-PD_178"
       },
       {
         "label": "공연팀 (마술ㆍ퍼레이드 외)",
-        "url": "https://goldmer.net/PD_180"
+        "url": "#/people-category-PD_180"
       },
       {
         "label": "전통 음악 (국악 외)",
-        "url": "https://goldmer.net/PD_181"
+        "url": "#/people-category-PD_181"
       },
       {
         "label": "의전팀 (경호 외)",
-        "url": "https://goldmer.net/PD_182"
+        "url": "#/people-category-PD_182"
       },
       {
         "label": "인물 갤러리",
-        "url": "https://goldmer.net/PD_183"
+        "url": "#/people-category-PD_183"
       }
     ]
   },

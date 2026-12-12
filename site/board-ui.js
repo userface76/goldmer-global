@@ -1,4 +1,4 @@
-import {mountAdmin} from './board-admin.js?v=20261212-admin1';
+import {mountAdmin} from './board-admin.js?v=20261213-people1';
 import {pagination,PAGE_SIZE} from './pagination.js?v=20261212-admin1';
 import {pressImage,bindPressImages} from './press-image.js?v=20261212-admin1';
 import {pressVideos} from './press.js?v=20261212-admin1';
