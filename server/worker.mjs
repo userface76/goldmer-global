@@ -1,4 +1,5 @@
 import seed from './seed.json';
+import publicResources from './public-resources.json';
 import peoplePacked from './people-seed.js';
 import pressImages from './press-images.json';
 import pressSummaries from './press-summaries.json';
@@ -38,6 +39,11 @@ async function initialize(db){
   const statements=[db.prepare('INSERT OR IGNORE INTO boards(id,name) VALUES(?,?)').bind('people','인물 데이터베이스')];
   for(let i=0;i<people.length;i+=50)statements.push(db.prepare("INSERT OR IGNORE INTO posts(id,board_id,category,title,body,published_date,status,source_url,extra) SELECT json_extract(value,'$.id'),'people',json_extract(value,'$.category'),json_extract(value,'$.title'),json_extract(value,'$.body'),json_extract(value,'$.date'),'published',json_extract(value,'$.source'),json_extract(value,'$.extra') FROM json_each(?)").bind(JSON.stringify(people.slice(i,i+50))));
   statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('people-archive-v1'));
+  await db.batch(statements);
+ }
+ if(!await db.prepare('SELECT id FROM board_migrations WHERE id=?').bind('public-resources-20261213-v1').first()){
+  const statements=publicResources.map(r=>db.prepare("INSERT OR IGNORE INTO posts(id,board_id,category,title,body,published_date,status,source_url,extra) VALUES(?,'files',?,?,?,'2026-12-13','published','',?)").bind(r.id,r.category,r.title,r.body,JSON.stringify({attachments:[r.file],links:[],outlet:'GOLDMER GLOBAL'})));
+  statements.push(db.prepare('INSERT OR IGNORE INTO board_migrations(id) VALUES(?)').bind('public-resources-20261213-v1'));
   await db.batch(statements);
  }
 }
