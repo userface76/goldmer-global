@@ -476,7 +476,7 @@ export const menus = [
       {
         "id": "support-1",
         "label": "공지사항",
-        "status": "planned",
+        "status": "published",
         "en": "Notices",
         "cn": "公告"
       },
@@ -490,21 +490,21 @@ export const menus = [
       {
         "id": "support-4",
         "label": "사업 진행소식",
-        "status": "planned",
+        "status": "published",
         "en": "Project updates",
         "cn": "项目动态"
       },
       {
         "id": "support-5",
         "label": "행사 및 갤러리",
-        "status": "planned",
+        "status": "published",
         "en": "Events and gallery",
         "cn": "活动与图库"
       },
       {
         "id": "support-6",
         "label": "자료실",
-        "status": "planned",
+        "status": "published",
         "en": "Resources",
         "cn": "资料库"
       },

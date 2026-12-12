@@ -14,7 +14,7 @@
     },
     {
       "id": "news",
-      "name": "회사·언론소식"
+      "name": "언론보도"
     },
     {
       "id": "guide",
@@ -22,7 +22,19 @@
     },
     {
       "id": "files",
-      "name": "서식·자료실"
+      "name": "자료실"
+    },
+    {
+      "id": "notice",
+      "name": "공지사항"
+    },
+    {
+      "id": "updates",
+      "name": "사업소식"
+    },
+    {
+      "id": "events",
+      "name": "행사·갤러리"
     }
   ],
   "posts": [
