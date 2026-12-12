@@ -1,4 +1,4 @@
-import {mountPressBoard,renderPressDetail} from './press-board.js?v=20261213-design1';
+import {mountPressBoard,renderPressDetail,supportBoards} from './press-board.js?v=20261213-boards2';
 import {mountAdmin} from './board-admin.js?v=20261213-people1';
 import {pagination,PAGE_SIZE} from './pagination.js?v=20261212-admin1';
 import {pressImage,bindPressImages} from './press-image.js?v=20261212-admin1';
@@ -11,10 +11,10 @@ export async function mountBoard(root,{press=false,id='',admin=false,boardId=''}
  const marker=location.hash;
  try{
   if(admin)return await adminPage(root);
-  if(press&&!id)return await mountPressBoard(root,{api});
+  if(!id&&(press||supportBoards[boardId]))return await mountPressBoard(root,{api,boardId:press?'news':boardId});
   const boards=await api('boards');const fixedBoard=press?'news':boardId, paged=!!fixedBoard;if(location.hash!==marker)return;
   if(id){const data=await api('posts/'+encodeURIComponent(id));if(location.hash!==marker)return;const a=data.post;
-   if(a.board_id==='news'){renderPressDetail(root,a);return;}
+   if(supportBoards[a.board_id]){renderPressDetail(root,a,data.files||[]);return;}
    root.innerHTML='<section class="section"><div class="wrap"><a href="'+({news:'#/support-3',notice:'#/support-1',updates:'#/support-4',events:'#/support-5',files:'#/support-6'}[a.board_id]||'#/shopping-archive')+'">← 목록</a><h1>'+E(a.title)+'</h1><p>'+E(a.published_date)+' · '+E(a.outlet||a.category)+'</p>'+pressImage(a)+'<div style="white-space:pre-wrap;line-height:1.9">'+E(a.body)+'</div>'+(a.cover?'<p><img style="max-width:100%" src="'+E(a.cover)+'" alt="영상 썸네일"></p>':'')+(a.links||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>'<p><a target="_blank" rel="noopener" href="'+E(l.url)+'">'+E(l.label)+' ↗</a></p>').join('')+(a.replies||[]).map(r=>'<h2>영문 보충자료</h2><p style="white-space:pre-wrap">'+E(r.body)+'</p>').join('')+data.files.map(f=>'<p><a href="/api/files/'+f.id+'">'+E(f.name)+' 다운로드</a></p>').join('')+(a.attachments||[]).map(f=>'<p><a href="'+E(f.url)+'" download="'+E(f.name)+'">'+E(f.name)+' 다운로드</a></p>').join('')+(a.source_url?'<p><a href="'+E(a.source_url)+'" target="_blank" rel="noopener">'+(a.board_id==='news'?'기사 원문 보기 ↗':'기존 원문 보기 ↗')+'</a></p>':'')+(a.dateBasis?'<details style="margin:24px 0"><summary>보도 기록 안내</summary><p>날짜 기준: '+E(a.dateBasis)+'</p>'+(a.note?'<p>'+E(a.note)+'</p>':'')+'</details>':'')+(a.id.startsWith('press-')||a.id.startsWith('GD_')?'<p>과거 보관자료의 사업·가격·제도 안내는 현재와 다를 수 있습니다.</p>':'')+'</div></section>';bindPressImages(root);return;
   }
   root.innerHTML='<section class="section"><div class="wrap"><h1>'+(fixedBoard?E(boards.boards.find(b=>b.id===fixedBoard)?.name):'정보·자료 게시판')+'</h1><p>DB에 저장된 공개 게시글입니다. <a href="#/legacy-source-catalog">기존 자료 원문 목록 80건 보기 →</a></p><div class="gm-press-controls"><label>검색 <input id="board-q" type="search"></label><label>게시판 <select id="board-filter"><option value="">전체</option>'+boards.boards.map(b=>'<option value="'+b.id+'">'+E(b.name)+'</option>').join('')+'</select></label><button id="board-search">검색</button></div><p id="board-message" role="status"></p><div id="board-results"></div><nav id="board-pages" aria-label="게시판 페이지"></nav><button id="board-more" hidden>더 보기</button></div></section>';
