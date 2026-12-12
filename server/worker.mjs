@@ -1,3 +1,4 @@
+import portalFiles from './portal-files.json';
 import seed from './seed.json';
 import publicResources from './public-resources.json';
 import peoplePacked from './people-seed.js';
@@ -75,6 +76,12 @@ const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp
 export default {async fetch(request,env){
  const url=new URL(request.url),path=url.pathname;
  if(!path.startsWith('/api/'))return env.ASSETS.fetch(request);
+ if(path.startsWith('/api/portal-files/')&&['GET','HEAD'].includes(request.method)){
+  const key=path.slice('/api/portal-files/'.length),f=portalFiles.find(f=>f.key===key);if(!f)return json({error:'파일을 찾을 수 없습니다.'},404);
+  const object=await env.FILES?.get(f.key);if(!object)return json({error:'파일을 준비 중입니다.'},404);
+  const ext=f.key.split('.').pop(),mime={pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',mp4:'video/mp4',zip:'application/zip'};
+  return new Response(request.method==='HEAD'?null:object.body,{headers:{'Content-Type':mime[ext]||'application/octet-stream','Content-Length':String(object.size),'Content-Disposition':"attachment; filename*=UTF-8''"+encodeURIComponent(f.name),'X-Content-Type-Options':'nosniff','Cache-Control':'public,max-age=3600'}});
+ }
  const admin=await authorized(request,env);
  if(path.startsWith('/api/admin/')&&!admin)return json({error:'관리자 인증이 필요합니다.'},401);
  if(!['GET','HEAD'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'요청 출처가 일치하지 않습니다.'},403);

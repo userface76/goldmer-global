@@ -1,6 +1,6 @@
-import {mountLocalPortal} from './portal-local.js?v=20261213-local1';
+import {mountLocalPortal,portalCategoryBar,bindPortalCategoryMenus} from './portal-local.js?v=20261213-recover1';
 import {peoplePage} from './people.js?v=20261213-people1';
-import {portalPage,bindPortal} from './shopping-portal.js?v=20261213-local1';
+import {portalPage,bindPortal} from './shopping-portal.js?v=20261213-recover1';
 import {legalPage,bindLegal} from './legal.js?v=20261212-legal2';
 import {mountBoard} from './board-ui.js?v=20261213-boards2';
 import {pressPage,bindPress,pressTeaser} from './press.js?v=20261212-pages1';
@@ -82,5 +82,14 @@ if(id==='shopping-hit'||id.startsWith('shopping-hit-product-')){$('#main').inner
 if(id==='shopping-5'||id.startsWith('shopping-product-')){$('#main').innerHTML=shopPage(lang,id.startsWith('shopping-product-')?id.slice('shopping-product-'.length):'');bindShop($('#main'),lang);return;}
 if(id==='shopping'||id==='shopping-1'||id==='shopping-2'||id.startsWith('shopping-catalog-product-')){$('#main').innerHTML=modernShopPage(lang,id.startsWith('shopping-catalog-product-')?id.slice('shopping-catalog-product-'.length):'');bindModernShop($('#main'),lang);return;}
 if(['shopping-3','shopping-4','shopping-6','shopping-7','shopping-8','shopping-9'].includes(id)){$('#main').innerHTML=shoppingChannelPage(id,lang);return;}if(id==='about-7'){$('#main').innerHTML=networkPage(lang);return;}if(id==='about-5'){$('#main').innerHTML=organizationPage(lang)+organizationDetails(lang);return;}if(id==='about-4'){$('#main').innerHTML=historyPage(lang);return;}if(id==='about-3'){$('#main').innerHTML=visionPage(lang);return;}if(id==='about'||id==='about-1'){$('#main').innerHTML=companyPage(lang);return;}if(id==='about-2'){$('#main').innerHTML=chairmanPage(lang);return;}if(id==='brands'||id==='about-6'||id.startsWith('brand-')){$('#main').innerHTML=divisionPage(id.startsWith('brand-')?id.slice(6):'',lang);return;}const m=menus.find(m=>m.id===id||m.items.some(i=>i.id===id));if(!m){home();return}const i=m.items.find(i=>i.id===id);$('#main').innerHTML='<section class="section section-detail"><div class="wrap"><a href="#">← GOLDMER GLOBAL</a><div class="eyebrow">'+m.en+'</div><h1>'+(i?item(i):label(m))+'</h1><p>'+t(['신규 홈페이지 구축 시안입니다. 공식 자료와 기능은 승인 및 연동 후 공개됩니다.','Development preview. Official content and functionality will follow approval.','开发预览，正式内容与功能审核后发布。'])+'</p><div class="grid">'+m.items.map(x=>tile(x.id,item(x),planned())).join('')+'</div></div></section>'}
-function render(scroll=true){document.documentElement.lang=lang==='cn'?'zh-Hans':lang;header();$('#footer').innerHTML='<div class="wrap"><div class="logo">GOLDMER <span>GLOBAL</span></div><p>Connecting the World, Creating New Value.</p><div class="footlinks">'+['about','partners-8','support-9','support-10'].map(id=>{const m=menus.find(m=>m.id===id||m.items.some(i=>i.id===id));const i=m.items.find(i=>i.id===id);return '<a href="'+url(id)+'">'+(id==='support-10'?'<strong>'+item(i)+'</strong>':i?item(i):label(m))+'</a>'}).join('')+'<a href="#/board-admin">게시판 관리</a></div>© 2026 GOLDMER GLOBAL<div class="preview">'+t(['개발 시안 · 공식 운영 전','Development preview · not live','开发预览，非正式运营'])+'</div></div>';const id=location.hash.startsWith('#/')?location.hash.slice(2):'';id?detail(id):home();if(scroll)window.scrollTo(0,0)}
+let mallNavigationActive=false;
+function renderMallNavigation(id){
+ if(id.startsWith('shopping')||id.startsWith('mall-')||id.startsWith('people')||id.startsWith('board-post-person-'))mallNavigationActive=true;
+ if(!id)mallNavigationActive=false;
+ let bar=document.getElementById('mall-global-nav');
+ if(!bar){bar=document.createElement('div');bar.id='mall-global-nav';document.querySelector('#header').insertAdjacentElement('afterend',bar);}
+ bar.hidden=!mallNavigationActive||id==='board-admin';
+ if(!bar.hidden){bar.innerHTML=portalCategoryBar();bindPortalCategoryMenus(bar);}
+}
+function render(scroll=true){document.documentElement.lang=lang==='cn'?'zh-Hans':lang;header();$('#footer').innerHTML='<div class="wrap"><div class="logo">GOLDMER <span>GLOBAL</span></div><p>Connecting the World, Creating New Value.</p><div class="footlinks">'+['about','partners-8','support-9','support-10'].map(id=>{const m=menus.find(m=>m.id===id||m.items.some(i=>i.id===id));const i=m.items.find(i=>i.id===id);return '<a href="'+url(id)+'">'+(id==='support-10'?'<strong>'+item(i)+'</strong>':i?item(i):label(m))+'</a>'}).join('')+'<a href="#/board-admin">게시판 관리</a></div>© 2026 GOLDMER GLOBAL<div class="preview">'+t(['개발 시안 · 공식 운영 전','Development preview · not live','开发预览，非正式运营'])+'</div></div>';const id=location.hash.startsWith('#/')?location.hash.slice(2):'';renderMallNavigation(id);id?detail(id):home();if(scroll)window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(location.hash!=='#main')render()});render(false);

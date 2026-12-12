@@ -11,6 +11,7 @@ export function portalPage(lang='ko'){
 }
 export function bindPortal(root){
  const page=root.querySelector('.gm-portal');if(!page)return;
+ const header=document.querySelector('#header');if(header)document.documentElement.style.setProperty('--gm-header-height',header.getBoundingClientRect().height+'px');
  let selected=0;
  const play=(index,autoplay=true)=>{
   selected=index;const v=mainVideos[index],frame=root.querySelector('[data-gp-player]');frame.replaceChildren();
